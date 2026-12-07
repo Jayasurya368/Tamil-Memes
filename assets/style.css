@@ -1198,6 +1198,229 @@ main {
 }
 
 /* ═══════════════════════════════════════════
+   CHRISTMAS FESTIVE THEME
+═══════════════════════════════════════════ */
+:root {
+  --bg: #f7fbf8;
+  --surface: #edf7ef;
+  --card: rgba(255, 255, 255, 0.94);
+  --border: rgba(21, 102, 54, 0.18);
+  --accent: #c91f37;
+  --accent2: #8f1325;
+  --accent3: #d4af37;
+  --text: #173e2a;
+  --muted: #557562;
+  --shadow-soft: 0 18px 38px rgba(24, 94, 53, 0.13);
+  --shadow-card: 0 12px 24px rgba(24, 94, 53, 0.12);
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(255,255,255,.95), transparent 18%),
+    radial-gradient(circle at 88% 18%, rgba(212,175,55,.16), transparent 22%),
+    radial-gradient(circle at 50% 100%, rgba(196,31,55,.07), transparent 30%),
+    linear-gradient(145deg, #f7fcf8 0%, #edf7ef 48%, #e8f2ec 100%);
+}
+
+header {
+  background: linear-gradient(135deg, #145a36 0%, #1d7a45 55%, #a91b32 100%) !important;
+  border-bottom: 3px solid #d4af37;
+  box-shadow: 0 12px 30px rgba(20, 90, 54, 0.28) !important;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, #fff 0%, #d4af37 30%, #c91f37 72%, #145a36 100%);
+  border: 2px solid rgba(255,255,255,.85);
+}
+
+.logo-text {
+  background: linear-gradient(90deg, #fff 0%, #ffeaa7 48%, #fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.announce {
+  background: linear-gradient(90deg, #fff9df, #fff0bd, #fff9df);
+  color: #8f1325;
+  border-bottom: 1px solid rgba(212,175,55,.42);
+}
+
+.sidebar,
+.modal-box,
+.cookie-consent-banner {
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(243,250,245,.98));
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  color: #145a36;
+  background: linear-gradient(90deg, rgba(31,122,69,.12), rgba(212,175,55,.10));
+  border-left-color: #c91f37;
+}
+
+.cat-card,
+.card,
+.o,
+.fav-card,
+.movie-promo-card,
+.para,
+.privacy-wrap {
+  border-color: rgba(20,90,54,.16);
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 16px 0 -10px rgba(20,90,54,.10), 0 20px 34px rgba(20,90,54,.12);
+}
+
+.cat-card:hover,
+.card:hover,
+.o:hover,
+.fav-card:hover {
+  border-color: rgba(201,31,55,.38);
+  box-shadow: 10px 24px 0 -12px rgba(20,90,54,.14), 0 28px 44px rgba(20,90,54,.16);
+}
+
+.section-label,
+.page-title-bar h1 {
+  color: #145a36;
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+
+.badge,
+.btn-download,
+.down,
+.btn-fav,
+.page-btn,
+.search-box button,
+.movie-promo-watch,
+.accept-btn,
+.ad-gate-continue {
+  background: linear-gradient(135deg, #c91f37, #a9142a) !important;
+  color: #fff !important;
+  border-color: #c91f37 !important;
+  box-shadow: 0 5px 0 rgba(145,19,37,.18), 0 9px 14px rgba(145,19,37,.12) !important;
+}
+
+.count-info span,
+footer a,
+.modal-body a {
+  color: #c91f37;
+}
+
+.quotes-promo {
+  background: linear-gradient(135deg, #145a36, #0d4028) !important;
+  border-color: rgba(212,175,55,.48) !important;
+}
+
+footer {
+  background: linear-gradient(180deg, rgba(245,250,247,.4), #eef6f1);
+  border-top: 2px solid rgba(212,175,55,.35);
+}
+
+.christmas-lights {
+  position: sticky;
+  top: 68px;
+  z-index: 99;
+  height: 12px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20,90,54,.85), transparent);
+}
+
+.christmas-lights span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: -2px;
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 0 9px currentColor;
+  animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+.christmas-lights span:nth-child(5n+1) { background:#fff4a3; color:#fff4a3; }
+.christmas-lights span:nth-child(5n+2) { background:#c91f37; color:#c91f37; animation-delay:.3s; }
+.christmas-lights span:nth-child(5n+3) { background:#1d7a45; color:#1d7a45; animation-delay:.6s; }
+.christmas-lights span:nth-child(5n+4) { background:#fff; color:#fff; animation-delay:.9s; }
+.christmas-lights span:nth-child(5n+5) { background:#d4af37; color:#d4af37; animation-delay:1.2s; }
+
+@keyframes twinkle {
+  0% { opacity:.45; transform: scale(.75); }
+  100% { opacity:1; transform: scale(1.15); }
+}
+
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .75;
+}
+.christmas-snow::before,
+.christmas-snow::after {
+  content: '❄  ·  ❅  ·  ❄  ·  ❅  ·  ❄  ·  ❅  ·  ❄  ·  ❅  ·  ❄  ·  ❅';
+  position: absolute;
+  left: -12%;
+  top: -8%;
+  width: 124%;
+  color: rgba(255,255,255,.95);
+  font-size: 20px;
+  letter-spacing: 72px;
+  line-height: 180px;
+  word-spacing: 30px;
+  text-shadow: 0 1px 4px rgba(40,106,67,.16);
+  animation: christmasSnow 18s linear infinite;
+}
+.christmas-snow::after {
+  left: 8%;
+  top: -24%;
+  opacity:.55;
+  font-size:13px;
+  animation-duration:28s;
+  animation-delay:-8s;
+}
+@keyframes christmasSnow {
+  from { transform: translateY(-20%) rotate(-2deg); }
+  to { transform: translateY(130vh) rotate(8deg); }
+}
+
+body::before {
+  content: '🎁';
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 79;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff, #ffeaa7);
+  border: 2px solid #d4af37;
+  box-shadow: 0 8px 24px rgba(20,90,54,.28);
+  font-size: 26px;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 78;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, #c91f37 0 22px, #fff 22px 44px, #145a36 44px 66px, #d4af37 66px 88px);
+  box-shadow: 0 -2px 10px rgba(20,90,54,.18);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .christmas-lights { top:68px; }
+  .christmas-snow::before { font-size:14px; letter-spacing:42px; }
+}
+
+/* ═══════════════════════════════════════════
    AD BLOCKER DETECTION & DOWNLOAD RESTRICTION
 ═══════════════════════════════════════════ */
 .adblock-card-notice {
