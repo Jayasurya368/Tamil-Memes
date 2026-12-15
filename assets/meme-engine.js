@@ -14,7 +14,7 @@
     category: body.dataset.category || '',
     trending: body.dataset.trending === 'true',
     favorites: body.dataset.favorites === 'true',
-    perPage: parseInt(body.dataset.perPage, 10) || 10
+    perPage: Math.min(10, Math.max(1, parseInt(body.dataset.perPage, 10) || 10))
   };
 
   var resultList = document.getElementById('resultList');
@@ -50,21 +50,29 @@
     });
   }
 
-  /* ── LAZY IFRAME LOADING ──────────────────────────────────── */
-  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        var el = entry.target;
-        if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; }
-        io.unobserve(el);
-      }
-    });
-  }, { rootMargin: '200px' }) : null;
+  function cleanVideoUrl(src) {
+    return src.replace(/&amp;/g, '&');
+  }
 
-  function observe(el) {
-    if (!el) return;
-    if (io) io.observe(el);
-    else if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; } // no IO support: just load
+  function thumbnailUrl(src) {
+    var match = cleanVideoUrl(src).match(/player\.vimeo\.com\/video\/(\d+)/);
+    return match ? 'https://vumbnail.com/' + match[1] + '.jpg' : 'assets/dc-poster.webp';
+  }
+
+  function playVideo(button) {
+    var frame = document.createElement('iframe');
+    var src = cleanVideoUrl(button.dataset.src);
+    var poster = button.closest('.video-poster');
+    frame.className = 'video';
+    frame.title = button.dataset.title || 'Meme video';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    if (/([?&])autoplay=[^&]*/.test(src)) {
+      src = src.replace(/([?&])autoplay=[^&]*/, '$1autoplay=1');
+    } else {
+      src += (src.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';
+    }
+    frame.src = src;
+    poster.parentNode.replaceChild(frame, poster);
   }
 
   /* ── CARD BUILDING ───────────────────────────────────────── */
@@ -73,16 +81,46 @@
     card.className = 'o';
     card.dataset.id = meme.id;
 
-    var iframe = document.createElement('iframe');
-    iframe.className = 'video';
-    iframe.dataset.src = meme.src;
-    iframe.allowFullscreen = true;
-    iframe.loading = 'lazy';
-    card.appendChild(iframe);
+    var poster = document.createElement('div');
+    poster.className = 'video-poster';
+
+    var thumbnail = document.createElement('img');
+    thumbnail.className = 'video-thumbnail';
+    thumbnail.src = meme.thumbnail || thumbnailUrl(meme.src);
+    thumbnail.alt = meme.title;
+    thumbnail.loading = 'lazy';
+    thumbnail.decoding = 'async';
+    poster.appendChild(thumbnail);
+
+    var playButton = document.createElement('button');
+    playButton.type = 'button';
+    playButton.className = 'video-play';
+    playButton.dataset.action = 'play-meme';
+    playButton.dataset.src = meme.src;
+    playButton.dataset.title = meme.title;
+    playButton.textContent = '▶ Play';
+    poster.appendChild(playButton);
+    card.appendChild(poster);
 
     var h3 = document.createElement('h3');
     h3.textContent = meme.title;
     card.appendChild(h3);
+
+    if (meme.tags && meme.tags.length) {
+      var tags = document.createElement('div');
+      tags.className = 'card-tags';
+      meme.tags.forEach(function (tag) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'tag-chip';
+        chip.dataset.action = 'toggle-tag';
+        chip.dataset.tag = tag;
+        chip.textContent = '#' + tag;
+        if (state.activeTag === tag) chip.classList.add('active');
+        tags.appendChild(chip);
+      });
+      card.appendChild(tags);
+    }
 
     var dlLink = document.createElement('a');
     dlLink.href = meme.href;
@@ -140,7 +178,6 @@
     pageItems.forEach(function (meme) {
       var card = buildCard(meme);
       resultList.appendChild(card);
-      observe(card.querySelector('iframe[data-src]'));
     });
 
     if (visibleCountEl) visibleCountEl.textContent = pageItems.length;
@@ -190,7 +227,7 @@
   }
 
   function scrollToResults() {
-    if (resultList) resultList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (resultList) resultList.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
 
   /* ── FAVOURITES (only active when data-favorites="true") ──── */
@@ -357,6 +394,7 @@
         if (state.activeTag === el.dataset.tag) setActiveTag(null);
         else setActiveTag(el.dataset.tag);
         break;
+      case 'play-meme': playVideo(el); break;
       case 'toggle-about': toggleAbout(el); break;
       case 'show-favourites':
         renderFavPage();
@@ -387,9 +425,13 @@
 
   /* ── SEARCH ───────────────────────────────────────────────── */
   if (searchInput) {
+    var searchTimer;
     searchInput.addEventListener('input', function () {
-      state.page = 1;
-      render();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        state.page = 1;
+        render();
+      }, 300);
     });
   }
 
