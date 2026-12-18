@@ -256,6 +256,75 @@ main {
   font-size: 22px;
   font-weight: 800;
 }
+.meme-request {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: 22px;
+  background: linear-gradient(135deg, rgba(255, 241, 230, .96), rgba(255, 255, 255, .92));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.meme-request-copy h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.meme-request-copy p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.meme-request-form {
+  display: grid;
+  gap: 8px;
+}
+.meme-request-form label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.meme-request-form label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.meme-request-form input[type="text"],
+.meme-request-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+}
+.meme-request-form textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.meme-request-form input:focus,
+.meme-request-form textarea:focus {
+  outline: 2px solid rgba(249, 115, 22, .35);
+  border-color: var(--accent);
+}
+.meme-request-form button {
+  justify-self: start;
+  padding: 10px 16px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.meme-request-form button:hover { filter: brightness(1.05); }
+.meme-request-honeypot { display: none !important; }
 .badge {
   background: var(--accent);
   color: #fff;
@@ -583,6 +652,11 @@ footer a:hover { text-decoration: underline; }
     -webkit-text-fill-color: #111 !important;
   }
   .cat-nav { gap: 6px; margin-bottom: 16px; }
+  .meme-request {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
   .cat-card, .quotes-promo {
     background: #fff !important;
     border: 1px solid #888 !important;
@@ -1889,5 +1963,29 @@ button:hover:not(:disabled) {
   background-color: #fff !important;
   border-color: #fff !important;
   color: #173f63 !important;
+}
+.meme-request {
+  background-color: #fff !important;
+  border: 1px solid #888 !important;
+  color: #111 !important;
+}
+.meme-request-copy h2,
+.meme-request-form label {
+  color: #111 !important;
+}
+.meme-request-copy p,
+.meme-request-form label span {
+  color: #444 !important;
+}
+.meme-request-form input[type="text"],
+.meme-request-form textarea {
+  background-color: #fff !important;
+  border: 1px solid #888 !important;
+  color: #111 !important;
+}
+.meme-request-form button {
+  background-color: #173f63 !important;
+  border-color: #173f63 !important;
+  color: #fff !important;
 }
 

@@ -116,6 +116,23 @@
     </a>
 
   </nav>
+  <section class="meme-request" aria-labelledby="meme-request-title">
+    <div class="meme-request-copy">
+      <h2 id="meme-request-title">💡 Request a Meme</h2>
+      <p>Tell us which meme template you want. Your requested meme will be added within 24 hours.</p>
+    </div>
+    <form class="meme-request-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="13bfe319-4410-44be-9db8-a5a6307061c6">
+      <input type="hidden" name="subject" value="New Tamil meme request">
+      <input type="hidden" name="redirect" value="https://tamilmemes.co.in/thank-you.html">
+      <input type="checkbox" name="botcheck" class="meme-request-honeypot" tabindex="-1" autocomplete="off">
+      <label for="meme-request-name">Meme or template</label>
+      <input id="meme-request-name" type="text" name="name" placeholder="e.g. Vadivelu scene from a movie" required>
+      <label for="meme-request-details">Extra details <span>(optional)</span></label>
+      <textarea id="meme-request-details" name="message" rows="3" placeholder="Movie, actor, scene, or a link that helps us find it"></textarea>
+      <button type="submit">Send Meme Request</button>
+    </form>
+  </section>
   <!-- ── TRENDING MEMES ── -->
   <div class="section-header">
     <h1 class="section-label">🔥 Trending Templates</h1>
