@@ -35,7 +35,7 @@
 
   var REQUIRED_AD_SCRIPT = 'https://talentpastryadvisedly.com/05fa0fb0e4ce305cd4b9218a631436ec/invoke.js';
   var SECONDARY_AD_SCRIPT = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-  var CONNECTIVITY_CHECK_URL = 'assets/style.css';
+  var CONNECTIVITY_CHECK_URL = '/assets/style.css';
 
   /* ── AD BLOCK DETECTION ENGINE ───────────────────────────── */
   var STATE = {
@@ -686,7 +686,7 @@
       hideGate();
       pendingHref = null;
       pendingDownload = null;
-      window.location.href = 'index.html';
+      window.location.href = '/index.html';
     }
   });
 

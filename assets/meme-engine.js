@@ -51,12 +51,22 @@
   }
 
   function cleanVideoUrl(src) {
-    return src.replace(/&amp;/g, '&');
+    return window.TMSeo ? window.TMSeo.cleanUrl(src) : src.replace(/&amp;/g, '&');
   }
 
-  function thumbnailUrl(src) {
+  function thumbnailUrl(meme) {
+    if (window.TMSeo) return window.TMSeo.getThumbnailUrl(meme);
+    var src = typeof meme === 'string' ? meme : (meme && meme.src) || '';
     var match = cleanVideoUrl(src).match(/player\.vimeo\.com\/video\/(\d+)/);
-    return match ? 'https://vumbnail.com/' + match[1] + '.jpg' : 'assets/dc-poster.webp';
+    return match ? 'https://vumbnail.com/' + match[1] + '.jpg' : '/assets/dc-poster.webp';
+  }
+
+  function thumbnailAlt(meme) {
+    return window.TMSeo ? window.TMSeo.formatThumbnailAlt(meme) : (meme.title + ' - Tamil meme template thumbnail');
+  }
+
+  function templatePath(meme) {
+    return window.TMSeo ? window.TMSeo.getTemplatePath(meme) : ('/index.html?q=' + encodeURIComponent(meme.title));
   }
 
   function playVideo(button) {
@@ -86,8 +96,8 @@
 
     var thumbnail = document.createElement('img');
     thumbnail.className = 'video-thumbnail';
-    thumbnail.src = meme.thumbnail || thumbnailUrl(meme.src);
-    thumbnail.alt = meme.title;
+    thumbnail.src = thumbnailUrl(meme);
+    thumbnail.alt = thumbnailAlt(meme);
     thumbnail.loading = 'lazy';
     thumbnail.decoding = 'async';
     poster.appendChild(thumbnail);
@@ -103,7 +113,10 @@
     card.appendChild(poster);
 
     var h3 = document.createElement('h3');
-    h3.textContent = meme.title;
+    var titleLink = document.createElement('a');
+    titleLink.href = templatePath(meme);
+    titleLink.textContent = meme.title;
+    h3.appendChild(titleLink);
     card.appendChild(h3);
 
     if (meme.tags && meme.tags.length) {
@@ -183,7 +196,61 @@
     if (visibleCountEl) visibleCountEl.textContent = pageItems.length;
     if (totalCountEl) totalCountEl.textContent = pool.length;
 
+    updateListSchema(pageItems);
     renderPagination(totalPages, pool.length);
+  }
+
+  /* ── JSON-LD VideoObject schema for visible templates ────── */
+  function updateListSchema(items) {
+    if (!window.TMSeo || !items || !items.length) return;
+    window.TMSeo.setJsonLd('tm-video-list-schema', {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      itemListElement: items.map(function (meme, idx) {
+        return {
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: window.TMSeo.buildVideoObjectSchema(meme)
+        };
+      })
+    });
+  }
+
+  /* ── TRENDING THIS WEEK STRIP (homepage) ─────────────────── */
+  function renderTrendingStrip() {
+    var strip = document.getElementById('trendingStrip');
+    if (!strip || !window.MEMES) return;
+    var items = window.MEMES.filter(function (m) { return !!m.trending; }).slice(0, 8);
+    if (!items.length) {
+      var section = strip.closest('.trending-week');
+      if (section) section.style.display = 'none';
+      return;
+    }
+    strip.innerHTML = '';
+    items.forEach(function (meme) {
+      var link = document.createElement('a');
+      link.className = 'trending-card';
+      link.href = templatePath(meme);
+
+      var thumbWrap = document.createElement('div');
+      thumbWrap.className = 'trending-thumb-wrap';
+
+      var img = document.createElement('img');
+      img.className = 'trending-thumb';
+      img.src = thumbnailUrl(meme);
+      img.alt = thumbnailAlt(meme);
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      thumbWrap.appendChild(img);
+      link.appendChild(thumbWrap);
+
+      var h3 = document.createElement('h3');
+      h3.className = 'trending-title';
+      h3.textContent = meme.title;
+      link.appendChild(h3);
+
+      strip.appendChild(link);
+    });
   }
 
   function renderPagination(totalPages, poolLength) {
@@ -448,11 +515,21 @@
 
   /* ── INIT ─────────────────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', function () {
+    var params = new URLSearchParams(window.location.search);
     if (searchInput) {
-      var q = new URLSearchParams(window.location.search).get('q');
+      var q = params.get('q');
       if (q) searchInput.value = q;
     }
+    var initialTag = params.get('tag');
+    if (initialTag) {
+      state.activeTag = initialTag;
+      if (tagBar) {
+        tagBar.classList.add('visible');
+        if (activeTagLabel) activeTagLabel.textContent = '#' + initialTag;
+      }
+    }
     if (CONFIG.favorites) updateSidebarCount();
+    renderTrendingStrip();
     render();
   });
 })();

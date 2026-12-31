@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tamil Meme Template HD Download | TamilMemes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0">
+<meta name="description" content="Download Tamil meme video templates in HD without watermark. Browse 250+ free Vadivelu, Parithabangal, Plip Plip, SJ Surya, and Rajini meme templates on tamilmemes.co.in.">
+<link rel="canonical" href="https://tamilmemes.co.in/template.html">
+<meta property="og:title" content="Tamil Meme Template HD Download | TamilMemes">
+<meta property="og:description" content="Download Tamil meme video templates in HD without watermark on tamilmemes.co.in.">
+<meta property="og:image" content="https://tamilmemes.co.in/assets/dc-poster.webp">
+<meta property="og:url" content="https://tamilmemes.co.in/template.html">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="TamilMemes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tamil Meme Template HD Download | TamilMemes">
+<meta name="twitter:description" content="Download Tamil meme video templates in HD without watermark on tamilmemes.co.in.">
+<meta name="twitter:image" content="https://tamilmemes.co.in/assets/dc-poster.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-template-page="true">
+
+<div class="overlay" id="overlay" data-action="close-sidebar"></div>
+<div class="sidebar" id="sidebar">
+  <a href="/index.html"><span class="icon"></span> Home</a>
+  <a href="/vadivel.html"><span class="icon"></span> Vadivelu Memes</a>
+  <a href="/youtuber.html"><span class="icon"></span> Youtuber Memes</a>
+  <a href="/abroad.html"><span class="icon"></span> Abroad Movies</a>
+  <a href="/tamil.html"><span class="icon"></span> Tamil Movies</a>
+  <a href="/quotes.html"><span class="icon"></span> Tamil Quotes</a>
+  <a href="/about.html"><span class="icon"></span> About Us</a>
+</div>
+
+<header>
+  <button class="menu-btn" type="button" data-action="toggle-sidebar">☰</button>
+  <a class="logo-area" href="/index.html">
+    <div class="logo-icon"><img src="/favicon.ico" alt="TamilMemes logo" class="logo-img" width="36" height="36"></div>
+    <span class="logo-text">Tamil Memes</span>
+  </a>
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search memes...">
+      <button type="button">Search</button>
+    </div>
+  </div>
+</header>
+
+<div class="announce">🎬 Free HD Tamil Meme Template — No Watermark, No Signup Required!</div>
+
+<main>
+  <nav class="breadcrumb" id="tplBreadcrumb" aria-label="Breadcrumb">
+    <a href="/index.html">Home</a> › <span id="tplBreadcrumbCat">Templates</span> › <span id="tplBreadcrumbTitle">Template</span>
+  </nav>
+
+  <article class="template-detail o" id="templateDetail">
+    <p id="tplLoading">Loading template…</p>
+  </article>
+
+  <section class="related-section" id="relatedSection" hidden>
+    <h2 class="section-label">Related Templates</h2>
+    <div class="results" id="relatedList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="/index.html">Home</a>
+    <span class="footer-sep">·</span>
+    <a href="/about.html">About</a>
+    <span class="footer-sep">·</span>
+    <a href="/privacy.html">Privacy Policy</a>
+    <span class="footer-sep">·</span>
+    <a href="mailto:admin@tamilmemes.co.in">Contact</a>
+  </div>
+  <p>© 2026 TamilMemes.co.in · <strong>Copyright Disclaimer</strong>: Under Section 107 of the Copyright Act 1976, fair use applies. Non-profit educational platform. To request clip removal, email <a href="mailto:admin@tamilmemes.co.in">admin@tamilmemes.co.in</a>.</p>
+</footer>
+
+<script src="/assets/site-ui.js" defer></script>
+<script src="/assets/memes-data.js" defer></script>
+<script src="/assets/meme-seo.js" defer></script>
+<script src="/assets/download-gate.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var searchBtn = document.querySelector('.search-box button');
+  var searchInput = document.getElementById('searchInput');
+  function goSearch() {
+    var q = searchInput ? searchInput.value.trim() : '';
+    if (q) window.location.href = '/index.html?q=' + encodeURIComponent(q);
+  }
+  if (searchBtn) searchBtn.addEventListener('click', goSearch);
+  if (searchInput) searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') goSearch();
+  });
+
+  var detail = document.getElementById('templateDetail');
+  if (!window.TMSeo || !window.MEMES) {
+    detail.innerHTML = '<h1>Template not found</h1><p><a href="/index.html">Back to all Tamil meme templates</a></p>';
+    return;
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var slug = params.get('slug') || '';
+  if (!slug) {
+    var m = window.location.pathname.match(/\/template\/([^\/?#]+)/);
+    if (m) slug = decodeURIComponent(m[1]).replace(/\.html$/, '');
+  }
+
+  var meme = window.TMSeo.findMemeBySlug(slug, window.MEMES);
+  if (!meme) {
+    detail.innerHTML = '<h1>Template not found</h1><p>This meme template could not be found. <a href="/index.html">Browse all 250+ Tamil meme templates</a>.</p>';
+    return;
+  }
+
+  window.TMSeo.updateMetaForTemplate(meme);
+
+  var cat = window.TMSeo.getPrimaryCategory(meme);
+  var catHref = window.TMSeo.getCategoryPageHref(meme);
+  var label = window.TMSeo.getCategoryActorLabel(meme);
+  var thumb = window.TMSeo.getThumbnailUrl(meme);
+  var alt = window.TMSeo.formatThumbnailAlt(meme);
+  var desc = window.TMSeo.formatTemplateDescription(meme);
+  var shareUrl = window.TMSeo.getTemplateUrl(meme);
+  var waText = encodeURIComponent(window.TMSeo.getWhatsAppShareText(meme.title, shareUrl));
+
+  var bcCat = document.getElementById('tplBreadcrumbCat');
+  var bcTitle = document.getElementById('tplBreadcrumbTitle');
+  if (bcCat) bcCat.innerHTML = '<a href="' + catHref + '">' + cat.label + '</a>';
+  if (bcTitle) bcTitle.textContent = meme.title;
+
+  detail.innerHTML = '';
+  detail.dataset.id = meme.id;
+
+  var poster = document.createElement('div');
+  poster.className = 'video-poster template-detail-poster';
+  var img = document.createElement('img');
+  img.className = 'video-thumbnail';
+  img.src = thumb;
+  img.alt = alt;
+  img.loading = 'eager';
+  img.decoding = 'async';
+  poster.appendChild(img);
+
+  var playBtn = document.createElement('button');
+  playBtn.type = 'button';
+  playBtn.className = 'video-play';
+  playBtn.textContent = '▶ Play Preview';
+  playBtn.addEventListener('click', function () {
+    var src = window.TMSeo.cleanUrl(meme.src);
+    if (/([?&])autoplay=[^&]*/.test(src)) src = src.replace(/([?&])autoplay=[^&]*/, '$1autoplay=1');
+    else src += (src.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';
+    var frame = document.createElement('iframe');
+    frame.className = 'video';
+    frame.title = meme.title;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.src = src;
+    poster.parentNode.replaceChild(frame, poster);
+  });
+  poster.appendChild(playBtn);
+  detail.appendChild(poster);
+
+  var info = document.createElement('div');
+  info.className = 'template-detail-body';
+
+  var h1 = document.createElement('h1');
+  h1.textContent = meme.title;
+  info.appendChild(h1);
+
+  var metaLine = document.createElement('p');
+  metaLine.className = 'template-detail-meta';
+  metaLine.textContent = label + ' · Free HD Download · No Watermark';
+  info.appendChild(metaLine);
+
+  var pDesc = document.createElement('p');
+  pDesc.className = 'template-detail-desc';
+  pDesc.textContent = meme.about ? (meme.about + ' ' + desc) : desc;
+  info.appendChild(pDesc);
+
+  if (meme.tags && meme.tags.length) {
+    var tagsWrap = document.createElement('div');
+    tagsWrap.className = 'card-tags template-detail-tags';
+    meme.tags.forEach(function (t) {
+      var a = document.createElement('a');
+      a.className = 'tag-chip';
+      a.href = '/index.html?tag=' + encodeURIComponent(t);
+      a.textContent = '#' + t;
+      tagsWrap.appendChild(a);
+    });
+    info.appendChild(tagsWrap);
+  }
+
+  var shareRow = document.createElement('div');
+  shareRow.className = 'card-share-row template-detail-share';
+  var wa = document.createElement('a');
+  wa.className = 'btn-wa';
+  wa.href = 'https://wa.me/?text=' + waText;
+  wa.target = '_blank';
+  wa.rel = 'noopener noreferrer';
+  wa.textContent = 'WhatsApp Share';
+  shareRow.appendChild(wa);
+
+  var copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'btn-copy';
+  copyBtn.textContent = 'Copy Link';
+  copyBtn.addEventListener('click', function () {
+    navigator.clipboard.writeText(shareUrl).then(function () {
+      copyBtn.textContent = 'Copied!';
+      setTimeout(function () { copyBtn.textContent = 'Copy Link'; }, 2000);
+    }).catch(function () {});
+  });
+  shareRow.appendChild(copyBtn);
+  info.appendChild(shareRow);
+
+  var dl = document.createElement('a');
+  dl.href = meme.href;
+  dl.setAttribute('download', '');
+  var dlBtn = document.createElement('button');
+  dlBtn.type = 'button';
+  dlBtn.className = 'down';
+  dlBtn.textContent = '⬇ Download HD Template';
+  dl.appendChild(dlBtn);
+  info.appendChild(dl);
+
+  detail.appendChild(info);
+
+  if (window.TMAdBlock && typeof window.TMAdBlock.applyToCard === 'function') {
+    window.TMAdBlock.applyToCard(detail);
+  }
+
+  // Related templates (up to 4)
+  var related = window.MEMES.filter(function (m) {
+    if (m.id === meme.id) return false;
+    var sameCat = (m.categories || []).some(function (c) {
+      return (meme.categories || []).indexOf(c) !== -1;
+    });
+    var sameTag = (m.tags || []).some(function (t) {
+      return (meme.tags || []).map(function (x) { return x.toLowerCase(); }).indexOf(String(t).toLowerCase()) !== -1;
+    });
+    return sameTag || sameCat;
+  }).slice(0, 4);
+
+  if (related.length) {
+    var relSec = document.getElementById('relatedSection');
+    var relList = document.getElementById('relatedList');
+    relSec.hidden = false;
+    related.forEach(function (rm) {
+      var card = document.createElement('div');
+      card.className = 'o';
+      var link = document.createElement('a');
+      link.href = window.TMSeo.getTemplatePath(rm);
+      link.className = 'card-thumb-link';
+      var rimg = document.createElement('img');
+      rimg.className = 'video-thumbnail';
+      rimg.src = window.TMSeo.getThumbnailUrl(rm);
+      rimg.alt = window.TMSeo.formatThumbnailAlt(rm);
+      rimg.loading = 'lazy';
+      rimg.decoding = 'async';
+      var rposter = document.createElement('div');
+      rposter.className = 'video-poster';
+      rposter.appendChild(rimg);
+      link.appendChild(rposter);
+      card.appendChild(link);
+      var h3 = document.createElement('h3');
+      var h3a = document.createElement('a');
+      h3a.href = window.TMSeo.getTemplatePath(rm);
+      h3a.textContent = rm.title;
+      h3.appendChild(h3a);
+      card.appendChild(h3);
+      relList.appendChild(card);
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -17,18 +17,32 @@
     return window.location.origin + window.location.pathname;
   }
 
-  function buildShareUrl(title) {
+  function buildShareUrl(card, title) {
+    if (window.TMSeo && window.MEMES && card && card.dataset.id) {
+      for (var i = 0; i < window.MEMES.length; i++) {
+        if (window.MEMES[i].id === card.dataset.id) {
+          return window.TMSeo.getTemplateUrl(window.MEMES[i]);
+        }
+      }
+    }
+    var h3a = card ? card.querySelector('h3 a[href*="/template/"]') : null;
+    if (h3a) {
+      return (window.TMSeo ? window.TMSeo.SITE_ORIGIN : window.location.origin) + h3a.getAttribute('href');
+    }
     return getPageBase() + '?q=' + encodeURIComponent(title);
   }
 
   /* ── INJECT SHARE ROW INTO ONE CARD ─────────────────── */
   function enrichCard(card) {
-    if (card.dataset.shareInjected) return;
+    if (card.dataset.shareInjected || card.classList.contains('template-detail')) return;
     card.dataset.shareInjected = '1';
 
     var title = getTitle(card);
-    var shareUrl = buildShareUrl(title);
-    var waMessage = encodeURIComponent('🎬 ' + title + '\n\nFree Tamil meme templates 👉 ' + shareUrl);
+    var shareUrl = buildShareUrl(card, title);
+    var waText = window.TMSeo
+      ? window.TMSeo.getWhatsAppShareText(title, shareUrl)
+      : ('Bro check this template: ' + title + ' \u2013 Download HD here: ' + shareUrl);
+    var waMessage = encodeURIComponent(waText);
 
     var row = document.createElement('div');
     row.className = 'card-share-row';

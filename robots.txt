@@ -1,6 +1,5 @@
 # robots.txt for tamilmemes.co.in
 
-# ── Allow all major crawlers ──
 User-agent: Googlebot
 Allow: /
 
@@ -9,12 +8,8 @@ Allow: /
 
 User-agent: *
 Allow: /
-
-# ── Block access to non-content paths ──
+Disallow: /admin.html
+Disallow: /thank-you.html
 Disallow: /feedback.html
 
-# ── Crawl-delay for generic bots (reduces server load) ──
-Crawl-delay: 10
-
-# ── Sitemap location ──
 Sitemap: https://tamilmemes.co.in/sitemap.xml

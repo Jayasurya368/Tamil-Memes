@@ -74,7 +74,7 @@
     el.id = 'movie-promo-dc';
     el.className = 'movie-promo-card';
     el.innerHTML =
-      '<div class="movie-promo-poster"><img src="assets/dc-poster.webp" alt="DC movie poster" loading="lazy"></div>' +
+      '<div class="movie-promo-poster"><img src="/assets/dc-poster.webp" alt="Paradise movie poster" loading="lazy"></div>' +
       '<div class="movie-promo-body">' +
         '<div class="movie-promo-tag">🔥 Coming Soon</div>' +
         '<div class="movie-promo-title">Paradise</div>' +
